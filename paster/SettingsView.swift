@@ -19,35 +19,48 @@ struct SettingsView: View {
     var hotKey: HotKeyBinding?
     var mcp: MCPService?
     var terminalBridge: TerminalBridgeService?
+    var codes: OTPVault
+    /// Which pane shows; the panel's Add Code sets it to Codes.
+    var router: SettingsRouter
     var onClearHistory: () -> Void = {}
     var onCheckForUpdates: () -> Void = {}
     var onSharingChange: () -> Void = {}
     var onTryStyle: () -> Void = {}
 
     var body: some View {
-        TabView {
+        TabView(selection: Binding(get: { router.pane }, set: { router.pane = $0 })) {
             GeneralSettings(settings: settings,
                             permissions: permissions,
                             launchAtLogin: launchAtLogin,
                             onClearHistory: onClearHistory,
                             onCheckForUpdates: onCheckForUpdates)
                 .tabItem { Label("General", systemImage: "gearshape") }
+                .tag(SettingsPane.general)
 
             StyleSettings(settings: settings, onTry: onTryStyle)
                 .frame(height: 440)
                 .tabItem { Label("Style", systemImage: "paintbrush") }
+                .tag(SettingsPane.style)
 
             ShortcutSettings(permissions: permissions, hotKey: hotKey)
                 .tabItem { Label("Shortcut", systemImage: "command") }
+                .tag(SettingsPane.shortcut)
 
             PrivacySettings(settings: settings, onSharingChange: onSharingChange)
                 .tabItem { Label("Privacy", systemImage: "hand.raised") }
+                .tag(SettingsPane.privacy)
+
+            CodesSettings(vault: codes)
+                .tabItem { Label("Codes", systemImage: "lock.shield") }
+                .tag(SettingsPane.codes)
 
             MCPSettings(settings: settings, mcp: mcp)
                 .tabItem { Label("MCP", systemImage: "sparkles") }
+                .tag(SettingsPane.mcp)
 
             TerminalBridgeSettings(settings: settings, bridge: terminalBridge)
                 .tabItem { Label("Terminal", systemImage: "terminal") }
+                .tag(SettingsPane.terminal)
         }
         // Resizable, in both directions, on request. Apple's settings guidance
         // leaves a settings window at its pane's size ("people don't need to
@@ -218,6 +231,7 @@ private struct PrivacySettings: View {
                 Label("Content apps mark as confidential", systemImage: "lock.fill")
                 Label("Content apps mark as transient", systemImage: "clock.arrow.circlepath")
                 Label("Known password managers", systemImage: "key.fill")
+                Label("Authenticator setup links (otpauth://)", systemImage: "qrcode")
                 // Deliberately not toggles. These protect against storing
                 // secrets, and a switch that turns that off is a switch that
                 // eventually gets turned off by accident.

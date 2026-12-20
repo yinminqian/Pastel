@@ -1,6 +1,28 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ is already here.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 已经添加过了。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ はすでに追加されています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@은(는) 이미 추가되어 있습니다."
+          }
+        }
+      }
+    },
     "%@ is already taken": {
       "localizations": {
         "zh-Hans": {
@@ -149,6 +171,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "클립 %1$lld개 · 고정 %2$lld개"
+          }
+        }
+      }
+    },
+    "%lld codes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个验证码"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 件のコード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드 %lld개"
+          }
+        }
+      }
+    },
+    "%lld digits": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 位"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 桁"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld자리"
           }
         }
       }
@@ -324,6 +390,28 @@
         }
       }
     },
+    "6 digits": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 位"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 桁"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6자리"
+          }
+        }
+      }
+    },
     "A full-height list at the right edge, grouped by day": {
       "localizations": {
         "zh-Hans": {
@@ -434,6 +522,50 @@
         }
       }
     },
+    "Account": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "账号"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アカウント"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계정"
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "추가"
+          }
+        }
+      }
+    },
     "Add App…": {
       "localizations": {
         "zh-Hans": {
@@ -452,6 +584,116 @@
           "stringUnit": {
             "state": "translated",
             "value": "앱 추가…"
+          }
+        }
+      }
+    },
+    "Add Code": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加验证码"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードを追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드 추가"
+          }
+        }
+      }
+    },
+    "Add Code…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加验证码…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードを追加…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드 추가…"
+          }
+        }
+      }
+    },
+    "Add a code": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加验证码"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードを追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드 추가"
+          }
+        }
+      }
+    },
+    "Added %@.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已添加 %@。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ を追加しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@을(를) 추가했습니다."
+          }
+        }
+      }
+    },
+    "Added %lld accounts.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已添加 %lld 个账号。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 件のアカウントを追加しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계정 %lld개를 추가했습니다."
           }
         }
       }
@@ -654,6 +896,28 @@
         }
       }
     },
+    "Authenticator setup links (otpauth://)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "验证器设置链接（otpauth://）"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "認証アプリの設定リンク（otpauth://）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "인증 앱 설정 링크(otpauth://)"
+          }
+        }
+      }
+    },
     "Basic": {
       "localizations": {
         "zh-Hans": {
@@ -742,6 +1006,28 @@
         }
       }
     },
+    "Changes in %lld seconds": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 秒后更新"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 秒後に変わります"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld초 후 변경"
+          }
+        }
+      }
+    },
     "Check for Updates…": {
       "localizations": {
         "zh-Hans": {
@@ -760,6 +1046,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "업데이트 확인…"
+          }
+        }
+      }
+    },
+    "Choose QR Code Image…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择二维码图片…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR コード画像を選択…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR 코드 이미지 선택…"
+          }
+        }
+      }
+    },
+    "Choose a picture of an authenticator QR code.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择一张验证器二维码图片。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "認証アプリの QR コードの画像を選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "인증 앱 QR 코드 이미지를 선택하세요."
           }
         }
       }
@@ -874,6 +1204,28 @@
         }
       }
     },
+    "Click to paste": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击粘贴"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリックしてペースト"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "클릭하여 붙여넣기"
+          }
+        }
+      }
+    },
     "Clipboard": {
       "localizations": {
         "zh-Hans": {
@@ -892,6 +1244,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "클립보드"
+          }
+        }
+      }
+    },
+    "Codes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "验证码"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드"
+          }
+        }
+      }
+    },
+    "Codes stay hidden until you click their eye or paste them, after Touch ID or your password": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "验证码默认隐藏，点小眼睛或粘贴时才需要触控 ID 或登录密码"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードは目のボタンを押すかペーストするまで隠れたままで、そのときに Touch ID かパスワードが必要です"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드는 눈 버튼을 누르거나 붙여넣을 때까지 숨겨지며, 그때 Touch ID 또는 암호가 필요합니다"
           }
         }
       }
@@ -980,6 +1376,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "복사됨"
+          }
+        }
+      }
+    },
+    "Copy": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コピー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복사"
+          }
+        }
+      }
+    },
+    "Copy Code": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制验证码"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードをコピー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드 복사"
           }
         }
       }
@@ -1156,6 +1596,28 @@
         }
       }
     },
+    "Drag to reorder. The panel's ⌘1–⌘9 follow this order.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖动可调整顺序，面板里的 ⌘1–⌘9 按这个顺序。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドラッグで並べ替え。パネルの ⌘1–⌘9 はこの順です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "드래그하여 순서를 바꿉니다. 패널의 ⌘1–⌘9는 이 순서를 따릅니다."
+          }
+        }
+      }
+    },
     "End search (Esc)": {
       "localizations": {
         "zh-Hans": {
@@ -1196,6 +1658,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "엔드포인트"
+          }
+        }
+      }
+    },
+    "Enter Setup Key": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入设置密钥"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セットアップキーを入力"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정 키 입력"
+          }
+        }
+      }
+    },
+    "Enter Setup Key…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入设置密钥…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セットアップキーを入力…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정 키 입력…"
           }
         }
       }
@@ -1262,6 +1768,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "찾기"
+          }
+        }
+      }
+    },
+    "From a QR code or a setup key": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过二维码或设置密钥"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR コードまたはセットアップキーから"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR 코드 또는 설정 키로"
           }
         }
       }
@@ -1376,6 +1904,50 @@
         }
       }
     },
+    "Hide Code": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏验证码"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードを隠す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드 숨기기"
+          }
+        }
+      }
+    },
+    "Hide the code": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏验证码"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードを隠す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드 숨기기"
+          }
+        }
+      }
+    },
     "Hide the panel from screen sharing and screenshots": {
       "localizations": {
         "zh-Hans": {
@@ -1464,6 +2036,28 @@
         }
       }
     },
+    "Its codes will no longer be available here. Make sure you can still sign in to it another way.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "之后无法再在这里获取它的验证码。请确认你还有其他方式登录这个账号。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアカウントのコードはここで使えなくなります。別の方法でサインインできることを確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 계정의 코드를 더 이상 여기서 사용할 수 없습니다. 다른 방법으로 로그인할 수 있는지 확인하세요."
+          }
+        }
+      }
+    },
     "Keep the newest %lld clippings": {
       "localizations": {
         "en": {
@@ -1500,6 +2094,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "최근 %lld개 보관"
+          }
+        }
+      }
+    },
+    "Kept only in your Keychain, on this Mac": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只保存在这台 Mac 的钥匙串中"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この Mac のキーチェーンにのみ保存"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 Mac의 키체인에만 저장"
           }
         }
       }
@@ -1749,6 +2365,28 @@
     "MCP": {
       "shouldTranslate": false
     },
+    "Manage Codes…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "管理验证码…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードを管理…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드 관리…"
+          }
+        }
+      }
+    },
     "Matched as a fragment of the bundle identifier, so one entry covers an app's variants.": {
       "localizations": {
         "zh-Hans": {
@@ -1859,6 +2497,28 @@
         }
       }
     },
+    "Name": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名称"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이름"
+          }
+        }
+      }
+    },
     "Needed to paste directly. Without it, clicking a card copies and you press ⌘V.": {
       "localizations": {
         "zh-Hans": {
@@ -1947,6 +2607,50 @@
         }
       }
     },
+    "No authenticator QR code was found in that picture.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这张图片里没有找到验证器二维码。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その画像に認証アプリの QR コードは見つかりませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미지에서 인증 앱 QR 코드를 찾지 못했습니다."
+          }
+        }
+      }
+    },
+    "No codes yet. Add one below from the QR code a website shows when you turn on two-factor authentication.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有验证码。在网站上开启两步验证时会显示二维码，在下方用它添加。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まだコードがありません。Web サイトで 2 ファクタ認証をオンにしたときに表示される QR コードから、下で追加できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 코드가 없습니다. 웹사이트에서 2단계 인증을 켤 때 표시되는 QR 코드로 아래에서 추가하세요."
+          }
+        }
+      }
+    },
     "No matches": {
       "localizations": {
         "zh-Hans": {
@@ -1965,6 +2669,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "일치하는 항목 없음"
+          }
+        }
+      }
+    },
+    "No verification codes yet": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有验证码"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まだ確認コードがありません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 인증 코드가 없습니다"
           }
         }
       }
@@ -2189,6 +2915,28 @@
         }
       }
     },
+    "Opens Settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开设置"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定を開きます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정을 엽니다"
+          }
+        }
+      }
+    },
     "Panel style": {
       "localizations": {
         "zh-Hans": {
@@ -2229,6 +2977,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "붙여넣기"
+          }
+        }
+      }
+    },
+    "Paste Code": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粘贴验证码"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードをペースト"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드 붙여넣기"
           }
         }
       }
@@ -2277,6 +3047,28 @@
         }
       }
     },
+    "Paste from Clipboard": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从剪贴板添加"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリップボードから追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "클립보드에서 추가"
+          }
+        }
+      }
+    },
     "Paste into %@": {
       "localizations": {
         "zh-Hans": {
@@ -2317,6 +3109,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "이전 앱에 붙여넣기"
+          }
+        }
+      }
+    },
+    "Pastes the code into the previous app": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把验证码粘贴到之前的 App"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードを前の App にペーストします"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드를 이전 앱에 붙여넣습니다"
           }
         }
       }
@@ -2607,6 +3421,28 @@
         }
       }
     },
+    "QR code images are read once and not kept": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "二维码图片只读取一次，不会保留"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR コード画像は一度読み取るだけで保存しません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR 코드 이미지는 한 번만 읽고 보관하지 않습니다"
+          }
+        }
+      }
+    },
     "Quick": {
       "localizations": {
         "zh-Hans": {
@@ -2757,6 +3593,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "제거"
+          }
+        }
+      }
+    },
+    "Remove “%@”?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除“%@”？"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”を削除しますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”을(를) 제거하시겠습니까?"
+          }
+        }
+      }
+    },
+    "Remove…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "제거…"
+          }
+        }
+      }
+    },
+    "Rename": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重命名"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前を変更"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이름 변경"
+          }
+        }
+      }
+    },
+    "Rename…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重命名…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前を変更…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이름 변경…"
           }
         }
       }
@@ -3021,6 +3945,28 @@
         }
       }
     },
+    "Search codes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索验证码"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードを検索"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드 검색"
+          }
+        }
+      }
+    },
     "Settings": {
       "localizations": {
         "zh-Hans": {
@@ -3061,6 +4007,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "설정…"
+          }
+        }
+      }
+    },
+    "Setup key": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置密钥"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セットアップキー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정 키"
+          }
+        }
+      }
+    },
+    "Setup links are never saved to the clipboard history": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置链接永远不会存进剪贴板历史"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定リンクはクリップボード履歴に保存されません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정 링크는 클립보드 기록에 저장되지 않습니다"
           }
         }
       }
@@ -3109,6 +4099,28 @@
         }
       }
     },
+    "Show Code": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示验证码"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードを表示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드 보기"
+          }
+        }
+      }
+    },
     "Show all clippings": {
       "localizations": {
         "zh-Hans": {
@@ -3153,6 +4165,28 @@
         }
       }
     },
+    "Show the code (Touch ID or your password)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示验证码（需要触控 ID 或密码）"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードを表示（Touch ID またはパスワード）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드 보기(Touch ID 또는 암호)"
+          }
+        }
+      }
+    },
     "Showing all clippings": {
       "localizations": {
         "zh-Hans": {
@@ -3193,6 +4227,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "고정된 항목만 표시 중"
+          }
+        }
+      }
+    },
+    "Shown by the website when it offers to let you type the key instead of scanning. Codes are six digits and change every 30 seconds.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "网站提供“无法扫码？手动输入”时会显示这个密钥。验证码为 6 位，每 30 秒更新。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Web サイトがスキャンの代わりにキー入力を案内するときに表示されます。コードは 6 桁で、30 秒ごとに変わります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "웹사이트에서 스캔 대신 키를 입력하도록 안내할 때 표시됩니다. 코드는 6자리이며 30초마다 바뀝니다."
           }
         }
       }
@@ -3461,6 +4517,72 @@
         }
       }
     },
+    "That QR code is not for time-based codes (TOTP).": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这个二维码不是基于时间的验证码（TOTP）。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この QR コードは時間ベースのコード（TOTP）用ではありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 QR 코드는 시간 기반 코드(TOTP)용이 아닙니다."
+          }
+        }
+      }
+    },
+    "That does not look like a setup key: it uses only the letters A–Z and the digits 2–7.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这不像设置密钥：密钥只包含字母 A–Z 和数字 2–7。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セットアップキーではないようです。キーに使われるのは A–Z の文字と 2–7 の数字だけです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정 키가 아닌 것 같습니다. 키에는 A–Z 문자와 2–7 숫자만 사용됩니다."
+          }
+        }
+      }
+    },
+    "That is a Google Authenticator export, which holds several accounts in a form this app cannot read. Add each account from its own QR code or setup key.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这是 Google 身份验证器的导出码，里面打包了多个账号，本应用读不了。请用每个账号自己的二维码或设置密钥逐个添加。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これは Google 認証システムのエクスポートで、このアプリでは読めない形式で複数のアカウントが含まれています。各アカウントの QR コードかセットアップキーから追加してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google OTP 내보내기 코드로, 이 앱이 읽을 수 없는 형식으로 여러 계정이 들어 있습니다. 각 계정의 QR 코드나 설정 키로 하나씩 추가하세요."
+          }
+        }
+      }
+    },
     "That port is already used by another program. Pick a different one.": {
       "localizations": {
         "zh-Hans": {
@@ -3479,6 +4601,72 @@
           "stringUnit": {
             "state": "translated",
             "value": "해당 포트는 다른 프로그램이 사용 중입니다. 다른 포트를 선택하세요."
+          }
+        }
+      }
+    },
+    "The Keychain could not be read (error %lld). Unlock it and open this pane again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取钥匙串（错误 %lld）。请解锁钥匙串后重新打开此面板。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーチェーンを読み取れませんでした（エラー %lld）。ロックを解除して、このパネルを開き直してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "키체인을 읽을 수 없습니다(오류 %lld). 잠금을 해제하고 이 패널을 다시 여세요."
+          }
+        }
+      }
+    },
+    "The Keychain refused the change (error %lld).": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "钥匙串拒绝了这次修改（错误 %lld）。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーチェーンが変更を拒否しました（エラー %lld）。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "키체인이 변경을 거부했습니다(오류 %lld)."
+          }
+        }
+      }
+    },
+    "The clipboard holds no authenticator QR code or setup link.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剪贴板里没有验证器二维码或设置链接。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリップボードに認証アプリの QR コードや設定リンクがありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "클립보드에 인증 앱 QR 코드나 설정 링크가 없습니다."
           }
         }
       }
@@ -3681,6 +4869,28 @@
         }
       }
     },
+    "Turn on two-factor authentication on the website, then save its QR code as an image, copy a screenshot of it (⌃⇧⌘4), or copy the setup key it offers instead.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先在网站上开启两步验证，然后把二维码存成图片、截图到剪贴板（⌃⇧⌘4），或者复制网站提供的设置密钥。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Web サイトで 2 ファクタ認証をオンにしてから、QR コードを画像として保存するか、スクリーンショットをコピー（⌃⇧⌘4）するか、代わりに表示されるセットアップキーをコピーしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "웹사이트에서 2단계 인증을 켠 다음, QR 코드를 이미지로 저장하거나 스크린샷을 복사(⌃⇧⌘4)하거나 대신 제공되는 설정 키를 복사하세요."
+          }
+        }
+      }
+    },
     "Unknown app": {
       "localizations": {
         "zh-Hans": {
@@ -3787,6 +4997,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "업데이트"
+          }
+        }
+      }
+    },
+    "Verification code": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "验证码"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認コード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "인증 코드"
+          }
+        }
+      }
+    },
+    "Verification codes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "验证码"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認コード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "인증 코드"
           }
         }
       }
@@ -4032,6 +5286,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "search_clipboard — 텍스트로 찾기"
+          }
+        }
+      }
+    },
+    "show your verification codes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看你的验证码"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認コードを表示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "인증 코드 보기"
           }
         }
       }

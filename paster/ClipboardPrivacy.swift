@@ -107,6 +107,15 @@ enum ClipboardPrivacy {
         return userExcluded.contains { !$0.isEmpty && normalized.contains($0.lowercased()) }
     }
 
+    /// Whether this text is itself a secret, whoever wrote it: an
+    /// authenticator's setup link carries the account's one-time-code seed in
+    /// the clear, so storing it would put a second factor in the history.
+    /// Matched on the scheme alone, which no ordinary text starts with.
+    static func isSecretText(_ text: String) -> Bool {
+        let head = text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(24).lowercased()
+        return head.hasPrefix("otpauth://") || head.hasPrefix("otpauth-migration://")
+    }
+
     /// Whether this set of pasteboard types means "do not record".
     static func isExcluded(types: Set<String>) -> Bool {
         !types.isDisjoint(with: confidentialTypes) || !types.isDisjoint(with: transientTypes)

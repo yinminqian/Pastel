@@ -133,6 +133,12 @@ final class ClipboardMonitor {
         let declaredSource = items.compactMap { $0.string(forType: Self.sourceType) }.first
         guard declaredSource != Self.ownSourceMarker else { return }
 
+        // Third privacy layer, on the content itself: a setup link for an
+        // authenticator is a secret whichever app it was copied from.
+        guard !items.contains(where: {
+            $0.string(forType: .string).map(ClipboardPrivacy.isSecretText) ?? false
+        }) else { return }
+
         let isRemote = allTypes.contains(ClipboardPrivacy.remoteClipboardType)
 
         // `org.nspasteboard.source` beats the frontmost app when present: a

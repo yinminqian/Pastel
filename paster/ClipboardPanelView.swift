@@ -126,6 +126,9 @@ final class PanelPresentation {
 
     /// Set by `PanelController` each time the panel opens.
     var style: PanelStyle = .basic
+    /// While Touch ID or the password prompt is up. The prompt takes key from
+    /// the panel, and losing key would otherwise dismiss it mid-prompt.
+    var isAuthenticating = false
     /// The app a paste goes into, for the palette's "Paste into …" button.
     var targetAppName: String?
 
@@ -154,10 +157,23 @@ private struct PanelBackdrop: View {
     }
 }
 
-/// Which clippings the row shows: all of them, or only the pinned ones.
+/// What the panel lists: every clipping, the pinned ones, or the
+/// verification codes.
 nonisolated enum PanelTab: Hashable, Sendable {
     case clipboard
     case pinned
+    case codes
+
+    /// The tab a panel starts on. A Debug build can be launched on another,
+    /// for screenshots: `-PanelTab codes`.
+    static var initial: PanelTab {
+        #if DEBUG
+        if UserDefaults(suiteName: UserDefaults.argumentDomain)?.string(forKey: "PanelTab") == "codes" {
+            return .codes
+        }
+        #endif
+        return .clipboard
+    }
 }
 
 /// The ⋯ menu. Its own view because it reads the selection, and whatever
@@ -213,10 +229,18 @@ struct ClipboardPanelView: View {
     /// The panel does not paste itself — that needs the previously-frontmost
     /// app, which only `PanelController` knows.
     var onPaste: (ClipItem, Bool) -> Void = { _, _ in }
+    /// A verification code, pasted or only copied, through `PanelController`
+    /// for the same reason clippings are.
+    var onPasteCode: (String) -> Void = { _ in }
+    var onCopyCode: (String) -> Void = { _ in }
+    /// Gives the panel key status back after the Touch ID prompt took it.
+    var onReclaimKey: () -> Void = {}
 
     var presentation = PanelPresentation(isVisible: true)
     var permissions = PermissionsService()
     var launchAtLogin = LaunchAtLogin()
+    var codes = OTPVault(store: MemoryOTPStore())
+    var settingsRouter = SettingsRouter()
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.openSettings) private var openSettings
@@ -226,7 +250,12 @@ struct ClipboardPanelView: View {
     /// Open because it was asked for (🔍 or ⌘F), even with nothing typed yet.
     @State private var searchOpen = false
     @State private var kindFilter: ClipSearch.KindFilter?
-    @State private var tab: PanelTab = .clipboard
+    @State private var tab: PanelTab = .initial
+    /// The selected verification code, while the Codes tab is showing.
+    @State private var codeSelection: UUID?
+    /// The codes whose eye was clicked. Every other code shows as dots, and
+    /// all of them do again once the panel closes.
+    @State private var revealedCodes: Set<UUID> = []
     @FocusState private var searchFocused: Bool
     @State private var hasSeededSelection = false
 
@@ -262,7 +291,13 @@ struct ClipboardPanelView: View {
     /// static; filtering even 10,000 rows here is well inside a frame, and it
     /// only happens when the history, the search or the tab changes.
     private func refreshVisible() {
-        let scoped = tab == .pinned ? clips.filter(\.isPinned) : clips
+        // Nothing in the Codes tab, which leaves every clipping shortcut —
+        // ⌘1–⌘9, ⌘P, ⌘⌫, the ⋯ menu — with no clipping to act on.
+        let scoped: [ClipItem] = switch tab {
+        case .clipboard: clips
+        case .pinned: clips.filter(\.isPinned)
+        case .codes: []
+        }
         let query = self.query
         let matching = query.isActive
             ? scoped.filter {
@@ -351,7 +386,13 @@ struct ClipboardPanelView: View {
         .onKeyPress(.downArrow) { arrow(dy: 1) }
         // ⇧↩ pastes as plain text; a plain ↩ is the search field's submit.
         .onKeyPress(.return, phases: .down) { press in
-            guard press.modifiers.contains(.shift), let clip = visibleSelection else { return .ignored }
+            guard press.modifiers.contains(.shift) else { return .ignored }
+            if tab == .codes {
+                guard let entry = selectedCode else { return .ignored }
+                pasteCode(entry)
+                return .handled
+            }
+            guard let clip = visibleSelection else { return .ignored }
             onPaste(clip, true)
             return .handled
         }
@@ -363,6 +404,12 @@ struct ClipboardPanelView: View {
                   digit >= 1
             else { return .ignored }
             let index = digit - 1
+            if tab == .codes {
+                let list = visibleCodes
+                guard list.indices.contains(index) else { return .ignored }
+                pasteCode(list[index])
+                return .handled
+            }
             guard visible.indices.contains(index) else { return .ignored }
             onPaste(visible[index], press.modifiers.contains(.shift))
             return .handled
@@ -375,9 +422,16 @@ struct ClipboardPanelView: View {
                 // gone, so the selection reset on the way out is by now on
                 // what has become the second card.
                 selection = visible.first
+                if tab == .codes {
+                    codes.loadIfNeeded()
+                    codeSelection = visibleCodes.first?.id
+                }
             } else {
                 // Reset on the way OUT, so a re-summoned panel does not visibly
                 // rewind while it is already on screen.
+                // Codes stay readable only while the panel is up.
+                codes.lock()
+                revealedCodes = []
                 endSearch()
                 resetScroll()
             }
@@ -392,6 +446,7 @@ struct ClipboardPanelView: View {
         .onChange(of: search) { _, _ in
             refreshVisible()
             selection = visible.first
+            if tab == .codes { codeSelection = visibleCodes.first?.id }
         }
         .onChange(of: kindFilter) { _, _ in
             refreshVisible()
@@ -404,10 +459,22 @@ struct ClipboardPanelView: View {
         .onChange(of: presentation.searchCancellations) { _, _ in
             endSearch()
         }
-        .onChange(of: tab) { _, _ in
+        .onChange(of: tab, initial: true) { _, tab in
+            if tab == .codes {
+                codes.loadIfNeeded()
+                // The type filter means nothing to a code.
+                kindFilter = nil
+                codeSelection = visibleCodes.first?.id
+            }
             refreshVisible()
             selection = visible.first
             rowModel.scrollToStart?()
+        }
+        // An account added or removed in Settings while the panel is up.
+        .onChange(of: codes.entries) { _, _ in
+            if !visibleCodes.contains(where: { $0.id == codeSelection }) {
+                codeSelection = visibleCodes.first?.id
+            }
         }
         .onAppear {
             guard !hasSeededSelection else { return }
@@ -462,7 +529,13 @@ struct ClipboardPanelView: View {
     private var content: some View {
         VStack(spacing: 0) {
             header
-            if visible.isEmpty && !needsAttention { emptyState } else { row }
+            if tab == .codes {
+                codesBoard(.cards)
+            } else if visible.isEmpty && !needsAttention {
+                emptyState
+            } else {
+                row
+            }
         }
     }
 
@@ -508,7 +581,7 @@ struct ClipboardPanelView: View {
             // Pinned.
             HStack(spacing: 8) {
                 searchControl
-                if isSearching { kindMenu(glass: false) }
+                if isSearching && tab != .codes { kindMenu(glass: false) }
                 GlassTabs(selection: $tab, glass: false, items: [
                     .init(.clipboard, String(localized: "Clipboard")) {
                         Image(systemName: "clock.arrow.circlepath")
@@ -516,6 +589,7 @@ struct ClipboardPanelView: View {
                     .init(.pinned, String(localized: "Pinned")) {
                         Circle().fill(.red).frame(width: 11, height: 11)
                     },
+                    .init(.codes, String(localized: "Codes")) { Image(systemName: "lock.shield") },
                 ])
             }
             .animation(.easeOut(duration: 0.15), value: isSearching)
@@ -546,7 +620,8 @@ struct ClipboardPanelView: View {
             .buttonStyle(.plain)
             .help("Search (⌘F, or just start typing)")
 
-            TextField("Search clipboard", text: $search)
+            TextField(tab == .codes ? String(localized: "Search codes") : String(localized: "Search clipboard"),
+                      text: $search)
                 .textFieldStyle(.plain)
                 .font(.system(size: 15))
                 .focused($searchFocused)
@@ -556,7 +631,7 @@ struct ClipboardPanelView: View {
 
             if isSearching {
                 if query.isActive {
-                    Text(String(localized: "\(visible.count) results"))
+                    Text(String(localized: "\(resultCount) results"))
                         .font(.system(size: 12.5).monospacedDigit())
                         .foregroundStyle(.secondary)
                         .fixedSize()
@@ -798,6 +873,10 @@ struct ClipboardPanelView: View {
     // MARK: Actions
 
     private func move(_ delta: Int) {
+        if tab == .codes {
+            moveCode(delta)
+            return
+        }
         let list = visible
         guard !list.isEmpty else { return }
         let current = list.firstIndex { $0 === selection } ?? 0
@@ -814,6 +893,10 @@ struct ClipboardPanelView: View {
     /// No fallback to "the first item" on a stale selection. Pasting something
     /// the user did not choose into a real document is worse than doing nothing.
     private func pasteSelected() {
+        if tab == .codes {
+            if let entry = selectedCode { pasteCode(entry) }
+            return
+        }
         guard let clip = visibleSelection else { return }
         onPaste(clip, false)
     }
@@ -1408,22 +1491,37 @@ extension ClipboardPanelView {
         case .minimal:
             VStack(spacing: 0) {
                 queryLine
-                listOrEmpty(.minimal, headings: false)
+                if tab == .codes {
+                    codesBoard(.list(.minimal))
+                } else {
+                    listOrEmpty(.minimal, headings: false)
+                }
             }
         case .topDrop:
             VStack(spacing: 0) {
                 queryLine
-                listOrEmpty(.topDrop, headings: false)
+                if tab == .codes {
+                    codesBoard(.list(.topDrop))
+                } else {
+                    listOrEmpty(.topDrop, headings: false)
+                }
             }
         case .sidebar:
             VStack(spacing: 0) {
                 queryLine
-                listOrEmpty(.sidebar, headings: true)
+                if tab == .codes {
+                    codesBoard(.list(.sidebar))
+                } else {
+                    listOrEmpty(.sidebar, headings: true)
+                }
             }
         case .grid:
             VStack(spacing: 0) {
                 queryLine
-                withEmptyState(
+                if tab == .codes {
+                    codesBoard(.grid)
+                } else {
+                    withEmptyState(
                     ClipRow(sections: rowSections, showsAttention: needsAttention,
                             attention: AnyView(attentionItem(compact: false)),
                             model: rowModel, presentation: presentation,
@@ -1432,10 +1530,14 @@ extension ClipboardPanelView {
                             cell: tileCell(size: CGSize(width: GridMetrics.tile, height: GridMetrics.tile),
                                            padding: GridMetrics.tilePadding,
                                            radius: GridMetrics.tileRadius, lines: 5))
-                )
+                    )
+                }
             }
         case .lightStrip:
-            withEmptyState(
+            if tab == .codes {
+                codesBoard(.strip)
+            } else {
+                withEmptyState(
                 ClipRow(sections: rowSections, showsAttention: needsAttention,
                         attention: AnyView(attentionItem(compact: false)),
                         model: rowModel, presentation: presentation,
@@ -1446,7 +1548,8 @@ extension ClipboardPanelView {
                                        radius: LightStripMetrics.tileRadius, lines: 4))
                     .frame(height: LightStripMetrics.tile.height)
                     .padding(.vertical, LightStripMetrics.verticalPadding)
-            )
+                )
+            }
         case .palette:
             paletteContent
         case .basic:
@@ -1557,6 +1660,9 @@ extension ClipboardPanelView {
             .init(.pinned, pinnedCount > 0 ? String(localized: "Pinned \(pinnedCount)") : String(localized: "Pinned")) {
                 Image(systemName: "pin.fill")
             },
+            .init(.codes, String(localized: "Codes")) {
+                Image(systemName: "lock.shield")
+            },
         ])
     }
 
@@ -1571,7 +1677,7 @@ extension ClipboardPanelView {
     @ViewBuilder
     private var searchAccessories: some View {
         if query.isActive {
-            Text(String(localized: "\(visible.count) results"))
+            Text(String(localized: "\(resultCount) results"))
                 .font(.system(size: PanelType.caption).monospacedDigit())
                 .foregroundStyle(.secondary)
                 .fixedSize()
@@ -1583,7 +1689,7 @@ extension ClipboardPanelView {
             .buttonStyle(.plain)
             .help("Clear search (Esc)")
         }
-        kindMenu(glass: true)
+        if tab != .codes { kindMenu(glass: true) }
     }
 
     // MARK: Palette
@@ -1594,29 +1700,140 @@ extension ClipboardPanelView {
                 Image(systemName: "magnifyingglass")
                     .font(.system(size: 21, weight: .medium))
                     .foregroundStyle(.secondary)
-                searchField(placeholder: String(localized: "Search \(clips.count) clippings…"), size: 21)
+                searchField(placeholder: tab == .codes
+                                ? String(localized: "Search codes")
+                                : String(localized: "Search \(clips.count) clippings…"),
+                            size: 21)
                 if query.isActive {
-                    Text(String(localized: "\(visible.count) results"))
+                    Text(String(localized: "\(resultCount) results"))
                         .font(.system(size: PanelType.caption).monospacedDigit())
                         .foregroundStyle(.secondary)
                         .fixedSize()
                 }
-                kindMenu(glass: true)
+                if tab != .codes { kindMenu(glass: true) }
                 styledTabs
             }
             .padding(.leading, 26)
             .padding(.trailing, 16)
             .frame(height: 76)
             Rectangle().fill(.separator).frame(height: 0.5)
-            HStack(spacing: 0) {
-                listOrEmpty(.palette, headings: true)
-                    .frame(width: 440)
-                Rectangle().fill(.separator).frame(width: 0.5)
-                PalettePreview(model: rowModel, presentation: presentation, actions: rowActions)
+            if tab == .codes {
+                codesBoard(.palette)
+            } else {
+                HStack(spacing: 0) {
+                    listOrEmpty(.palette, headings: true)
+                        .frame(width: 440)
+                    Rectangle().fill(.separator).frame(width: 0.5)
+                    PalettePreview(model: rowModel, presentation: presentation, actions: rowActions)
+                }
             }
             Rectangle().fill(.separator).frame(height: 0.5)
-            PaletteFooter(total: clips.count, pinned: pinnedCount)
+            if tab == .codes {
+                CodesPaletteFooter(total: codes.entries.count)
+            } else {
+                PaletteFooter(total: clips.count, pinned: pinnedCount)
+            }
         }
+    }
+}
+
+// MARK: - Codes tab
+
+extension ClipboardPanelView {
+    /// The accounts the search leaves, in the order Settings keeps them —
+    /// which is also what ⌘1–⌘9 count.
+    fileprivate var visibleCodes: [OTPEntry] {
+        let terms = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !terms.isEmpty else { return codes.entries }
+        return codes.entries.filter { entry in
+            [entry.name, entry.issuer, entry.account ?? ""].contains {
+                $0.localizedStandardContains(terms)
+            }
+        }
+    }
+
+    fileprivate var selectedCode: OTPEntry? {
+        visibleCodes.first { $0.id == codeSelection }
+    }
+
+    /// What the search field's count says, for whichever tab is showing.
+    fileprivate var resultCount: Int {
+        tab == .codes ? visibleCodes.count : visible.count
+    }
+
+    fileprivate func codesBoard(_ shape: CodesBoard.Shape) -> some View {
+        CodesBoard(shape: shape,
+                   entries: visibleCodes,
+                   totalCount: codes.entries.count,
+                   selection: codeSelection,
+                   revealed: revealedCodes,
+                   isSearching: query.isActive,
+                   presentation: presentation,
+                   actions: CodeActions(paste: pasteCode,
+                                        copy: copyCode,
+                                        select: { codeSelection = $0.id },
+                                        toggleReveal: toggleReveal,
+                                        manage: manageCodes))
+    }
+
+    fileprivate func moveCode(_ delta: Int) {
+        let list = visibleCodes
+        guard !list.isEmpty else { return }
+        let current = list.firstIndex { $0.id == codeSelection } ?? 0
+        codeSelection = list[min(max(current + delta, 0), list.count - 1)].id
+    }
+
+    /// Touch ID first, the first time since the panel opened; then the code
+    /// as of now — not as of the last redraw, which may be a second behind
+    /// a code that has just changed. Pasting never reveals it.
+    fileprivate func pasteCode(_ entry: OTPEntry) {
+        codeSelection = entry.id
+        Task {
+            guard await unlockCodes(), let code = TOTP.code(for: entry, at: .now) else { return }
+            onPasteCode(code)
+        }
+    }
+
+    /// One code shown, or hidden again. Touch ID only the first time since
+    /// the panel opened; the rest stay dots until their own eye is clicked.
+    fileprivate func toggleReveal(_ entry: OTPEntry) {
+        codeSelection = entry.id
+        if revealedCodes.contains(entry.id) {
+            revealedCodes.remove(entry.id)
+            return
+        }
+        Task {
+            guard await unlockCodes() else { return }
+            revealedCodes.insert(entry.id)
+        }
+    }
+
+    fileprivate func copyCode(_ entry: OTPEntry) {
+        codeSelection = entry.id
+        Task {
+            guard await unlockCodes(), let code = TOTP.code(for: entry, at: .now) else { return }
+            onCopyCode(code)
+        }
+    }
+
+    /// Holds the panel open across the prompt, then takes key back so the
+    /// arrows and Return work again without a click.
+    fileprivate func unlockCodes() async -> Bool {
+        if codes.isUnlocked { return true }
+        presentation.isAuthenticating = true
+        let granted = await codes.unlock(reason: String(localized: "show your verification codes"))
+        presentation.isAuthenticating = false
+        onReclaimKey()
+        return granted
+    }
+
+    /// Adding, renaming and removing happen in Settings; see `CodesSettings`.
+    /// Activating first brings Settings to the front; the panel then loses
+    /// key and goes away by itself, as it does for the ⋯ menu's Settings.
+    fileprivate func manageCodes() {
+        settingsRouter.pane = .codes
+        NSApp.activate()
+        openSettings()
     }
 }
 

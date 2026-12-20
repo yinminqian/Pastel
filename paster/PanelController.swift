@@ -42,6 +42,8 @@ final class PanelController {
     private let permissions: PermissionsService
     private let launchAtLogin: LaunchAtLogin
     private let settings: AppSettings
+    private let codes: OTPVault
+    private let settingsRouter: SettingsRouter
     /// Shared with `MCPService`, which writes to the pasteboard through the
     /// same path so the own-source marker is always stamped the same way.
     let pasteService = PasteService()
@@ -69,11 +71,15 @@ final class PanelController {
     init(container: ModelContainer,
          permissions: PermissionsService,
          launchAtLogin: LaunchAtLogin,
-         settings: AppSettings) {
+         settings: AppSettings,
+         codes: OTPVault,
+         settingsRouter: SettingsRouter) {
         self.container = container
         self.permissions = permissions
         self.launchAtLogin = launchAtLogin
         self.settings = settings
+        self.codes = codes
+        self.settingsRouter = settingsRouter
     }
 
     /// Applied on creation and again whenever the setting changes, so the
@@ -175,6 +181,31 @@ final class PanelController {
             self?.dismissesOnResignKey = true
             self?.pasteService.paste(item, into: target, plainTextOnly: plainTextOnly)
         }
+    }
+
+    /// A verification code, the way `paste` does a clipping: dismiss, then
+    /// paste into the app the user was in.
+    func pasteCode(_ code: String) {
+        let target = previousApp
+        dismissesOnResignKey = false
+        hide { [weak self] in
+            self?.dismissesOnResignKey = true
+            self?.pasteService.paste(secret: code, into: target)
+        }
+    }
+
+    /// Only onto the clipboard, for a code wanted somewhere other than the
+    /// app the panel was summoned from.
+    func copyCode(_ code: String) {
+        pasteService.copy(secret: code)
+        hide()
+    }
+
+    /// After the Touch ID prompt, which takes key from the panel without the
+    /// user having gone anywhere.
+    private func reclaimKey() {
+        guard let panel, panel.isVisible, !panel.isKeyWindow else { return }
+        panel.makeKeyAndOrderFront(nil)
     }
 
     /// Along the bottom of the screen the pointer is on, full width.
@@ -521,7 +552,9 @@ final class PanelController {
                     // Preferred over a global mouse monitor: no extra event
                     // stream, and it also covers dismissal by keyboard or by
                     // another app activating itself.
-                    if self.dismissesOnResignKey { self.hide() }
+                    // Not while the Touch ID prompt has it: that is the
+                    // panel asking, not the user leaving.
+                    if self.dismissesOnResignKey && !self.presentation.isAuthenticating { self.hide() }
                 }
             },
         ]
@@ -554,9 +587,14 @@ final class PanelController {
                                     onPaste: { [weak self] item, plainOnly in
                                         self?.paste(item, plainTextOnly: plainOnly)
                                     },
+                                    onPasteCode: { [weak self] code in self?.pasteCode(code) },
+                                    onCopyCode: { [weak self] code in self?.copyCode(code) },
+                                    onReclaimKey: { [weak self] in self?.reclaimKey() },
                                     presentation: presentation,
                                     permissions: permissions,
-                                    launchAtLogin: launchAtLogin)
+                                    launchAtLogin: launchAtLogin,
+                                    codes: codes,
+                                    settingsRouter: settingsRouter)
                 .modelContainer(container)
         )
         // NSHostingView backs itself with an opaque layer by default, which

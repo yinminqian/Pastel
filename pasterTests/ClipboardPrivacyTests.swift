@@ -32,6 +32,23 @@ struct ClipboardPrivacyTests {
         #expect(ClipboardPrivacy.isExcluded(types: types))
     }
 
+    // MARK: Secret content
+
+    @Test("Authenticator setup links are secrets, whoever copied them", arguments: [
+        "otpauth://totp/GitHub:me?secret=JBSWY3DPEHPK3PXP",
+        "  OTPAUTH://TOTP/x?secret=JBSWY3DPEHPK3PXP\n",
+        "otpauth-migration://offline?data=abc",
+    ])
+    func setupLinksAreSecret(text: String) {
+        #expect(ClipboardPrivacy.isSecretText(text))
+    }
+
+    @Test("Text that only mentions a setup link is not")
+    func mentionIsNotSecret() {
+        #expect(!ClipboardPrivacy.isSecretText("Scan it or open otpauth://totp/... on your phone"))
+        #expect(!ClipboardPrivacy.isSecretText("https://example.com"))
+    }
+
     @Test("Ordinary content is not excluded")
     func ordinaryNotExcluded() {
         #expect(!ClipboardPrivacy.isExcluded(types: ["public.utf8-plain-text", "public.rtf"]))

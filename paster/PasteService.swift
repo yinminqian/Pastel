@@ -72,6 +72,37 @@ final class PasteService {
         pasteboard.writeObjects([entry])
     }
 
+    /// Pastes a verification code into the app the user was in, the way
+    /// `paste` does a clipping — the same wait for activation, the same
+    /// fall-back to "it is on the clipboard" without Accessibility.
+    func paste(secret: String, into target: NSRunningApplication?) {
+        copy(secret: secret)
+        guard AXIsProcessTrusted(), let target, !target.isTerminated else { return }
+        activate(target) { [weak self] in self?.postCommandV() }
+    }
+
+    /// Puts a secret on the pasteboard marked as one, so that other clipboard
+    /// managers keep it out of their histories as this one does, and takes it
+    /// off again a minute later if nothing has replaced it — by then the code
+    /// has expired anyway, and a stale one-time code is only clutter.
+    func copy(secret: String) {
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        let entry = NSPasteboardItem()
+        entry.setString(secret, forType: .string)
+        entry.setString(ClipboardMonitor.ownSourceMarker, forType: ClipboardMonitor.sourceType)
+        for marker in ["org.nspasteboard.ConcealedType", "org.nspasteboard.TransientType"] {
+            entry.setString("", forType: NSPasteboard.PasteboardType(marker))
+        }
+        pasteboard.writeObjects([entry])
+        let written = pasteboard.changeCount
+        DispatchQueue.main.asyncAfter(deadline: .now() + 60) {
+            if NSPasteboard.general.changeCount == written {
+                NSPasteboard.general.clearContents()
+            }
+        }
+    }
+
     private var activationObserver: NSObjectProtocol?
     private var pendingPaste: (() -> Void)?
     private var pendingTarget: pid_t?

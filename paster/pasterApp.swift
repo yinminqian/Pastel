@@ -26,6 +26,8 @@ struct pasterApp: App {
                          hotKey: delegate.hotKey,
                          mcp: delegate.mcp,
                          terminalBridge: delegate.terminalBridge,
+                         codes: delegate.codes,
+                         router: delegate.settingsRouter,
                          onClearHistory: delegate.confirmClearHistory,
                          onCheckForUpdates: { delegate.updater.checkForUpdates(nil) },
                          onSharingChange: delegate.applyPanelSharingType,
@@ -93,6 +95,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let permissions = PermissionsService()
     let launchAtLogin = LaunchAtLogin()
     let settings = AppSettings()
+    /// The verification codes, shared by the panel and Settings.
+    let codes: OTPVault = {
+        #if DEBUG
+        if OTPVault.demoRequested { return OTPVault.demo() }
+        #endif
+        return OTPVault()
+    }()
+    let settingsRouter = SettingsRouter()
 
     /// Sparkle, reading the appcast committed to the repo; the update itself is
     /// the DMG attached to the GitHub release. Started in
@@ -128,7 +138,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let controller = PanelController(container: container,
                                         permissions: permissions,
                                         launchAtLogin: launchAtLogin,
-                                        settings: settings)
+                                        settings: settings,
+                                        codes: codes,
+                                        settingsRouter: settingsRouter)
         panelController = controller
 
         // Starts before the panel is shown so history accumulates whether or
